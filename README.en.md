@@ -211,11 +211,14 @@ npm pack
 - `prepack` builds automatically; `npm pack` produces a tarball containing `dist/` only.
 ## Versioning and release rules
 
-- Versions follow SemVer `MAJOR.MINOR.PATCH`; tags use `vX.Y.Z` (e.g. `v0.1.0`) and must match `package.json` `version` exactly.
-- Before 1.0: incompatible changes bump MINOR; features and fixes bump PATCH. From 1.0 on, follow standard SemVer (breaking MAJOR, feature MINOR, fix PATCH).
-- Tag only from a clean `main` that passes all gates: `npm run typecheck`, `npm test`, `npm run build` and `npm pack`; use an annotated tag (`git tag -a vX.Y.Z -m "vX.Y.Z"`) and push it.
-- Release: upload the `jzmanu-agent-ui-X.Y.Z.tgz` produced by `npm pack` as the asset of the matching GitHub Release. Never move or overwrite a published tag; ship fixes as a new PATCH.
-- Consumers pin the exact Release tarball URL or version and never depend on `main`.
+Following industry standards: [Semantic Versioning 2.0.0](https://semver.org/), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/) and [Keep a Changelog 1.1.0](https://keepachangelog.com/).
+
+- **Versions**: `MAJOR.MINOR.PATCH`, prereleases `X.Y.Z-beta.N`. Before 1.0, follow the SemVer 0.y.z convention: incompatible changes bump MINOR, features and fixes bump PATCH. From 1.0 on: breaking MAJOR, feature MINOR, fix PATCH.
+- **Commits**: `type(scope): summary`, using `feat` / `fix` / `docs` / `refactor` / `perf` / `test` / `build` / `ci` / `chore` / `revert`; mark breaking changes with `!` or a `BREAKING CHANGE:` footer; release notes are derived from commits.
+- **Tags**: `vX.Y.Z` (prerelease `vX.Y.Z-beta.N`), annotated or signed (`git tag -a vX.Y.Z -m "vX.Y.Z"`), exactly matching `package.json` `version`. Never move or overwrite a published tag.
+- **Release source**: only from a clean `main` where `npm run typecheck`, `npm test`, `npm run build` and `npm pack` all pass; mark prereleases on GitHub.
+- **Changelog**: maintain `CHANGELOG.md` in Keep a Changelog format (Added / Changed / Deprecated / Removed / Fixed / Security), dates `YYYY-MM-DD`, with unreleased changes under `Unreleased`.
+- **Distribution**: upload the `jzmanu-agent-ui-X.Y.Z.tgz` produced by `npm pack` as the matching GitHub Release asset. Consumers pin the exact Release tarball URL or version and never depend on `main`.
 
 ## License
 
