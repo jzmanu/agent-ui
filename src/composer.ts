@@ -52,7 +52,7 @@ export interface InputHistory {
   resetNavigation(): void;
 }
 
-export const DEFAULT_HISTORY_KEY = "chat-kit.input-history";
+export const DEFAULT_HISTORY_KEY = "agent-ui.input-history";
 
 export function createInputHistory(options: InputHistoryOptions): InputHistory {
   const limit =

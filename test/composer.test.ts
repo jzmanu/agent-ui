@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_HISTORY_KEY,
   createInputHistory,
   isImeComposing,
   matchSlashCommands,
@@ -93,6 +94,10 @@ function memoryStorage(initial: Record<string, string> = {}) {
 }
 
 describe("createInputHistory", () => {
+  it("uses the agent-ui default storage key", () => {
+    expect(DEFAULT_HISTORY_KEY).toBe("agent-ui.input-history");
+  });
+
   it("loads stored strings, ignores invalid JSON and limits entries", () => {
     const { storage, map } = memoryStorage({
       "chat.history": JSON.stringify(["one", 2, "two", "three"]),
