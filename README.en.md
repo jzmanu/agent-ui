@@ -209,7 +209,13 @@ npm pack
 
 - `typecheck` / `test` include `scripts/check-browser-safety.mjs`.
 - `prepack` builds automatically; `npm pack` produces a tarball containing `dist/` only.
-- Versions follow SemVer; for a release, tag `vX.Y.Z` and upload the `npm pack` artifact as a GitHub Release asset.
+## Versioning and release rules
+
+- Versions follow SemVer `MAJOR.MINOR.PATCH`; tags use `vX.Y.Z` (e.g. `v0.1.0`) and must match `package.json` `version` exactly.
+- Before 1.0: incompatible changes bump MINOR; features and fixes bump PATCH. From 1.0 on, follow standard SemVer (breaking MAJOR, feature MINOR, fix PATCH).
+- Tag only from a clean `main` that passes all gates: `npm run typecheck`, `npm test`, `npm run build` and `npm pack`; use an annotated tag (`git tag -a vX.Y.Z -m "vX.Y.Z"`) and push it.
+- Release: upload the `jzmanu-agent-ui-X.Y.Z.tgz` produced by `npm pack` as the asset of the matching GitHub Release. Never move or overwrite a published tag; ship fixes as a new PATCH.
+- Consumers pin the exact Release tarball URL or version and never depend on `main`.
 
 ## License
 

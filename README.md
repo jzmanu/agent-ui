@@ -209,7 +209,13 @@ npm pack
 
 - `typecheck` / `test` 包含 `scripts/check-browser-safety.mjs` 扫描。
 - `prepack` 会自动构建；`npm pack` 产出只包含 `dist/` 的发布 tarball。
-- 版本遵循 SemVer；发布时打 `vX.Y.Z` tag，将 `npm pack` 产物作为 GitHub Release asset 上传。
+## 版本与发布规则
+
+- 版本遵循 SemVer `MAJOR.MINOR.PATCH`，tag 格式 `vX.Y.Z`（如 `v0.1.0`），必须与 `package.json` 的 `version` 完全一致。
+- 1.0 之前：不兼容变更递增 MINOR，功能与修复递增 PATCH；1.0 之后按标准 SemVer（不兼容 MAJOR、功能 MINOR、修复 PATCH）。
+- 只从通过门禁的干净 `main` 打 tag：`npm run typecheck`、`npm test`、`npm run build`、`npm pack` 全部通过；使用 annotated tag（`git tag -a vX.Y.Z -m "vX.Y.Z"`）并推送 tag。
+- 发布：将 `npm pack` 生成的 `jzmanu-agent-ui-X.Y.Z.tgz` 作为同名 GitHub Release 的 asset 上传；已发布 tag 不移动、不覆盖，修复用新的 PATCH 版本。
+- 消费方固定引用对应的 Release tarball URL 或精确版本，不依赖 `main` 分支。
 
 ## License
 
